@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة شاملة We Can 1 (2) — الصف الأول</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#fef9c3,#dbeafe);margin:0;padding:14px;color:#1f2937}
+.card{max-width:620px;margin:0 auto;background:#fff;border-radius:24px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+h1{font-size:21px;text-align:center;color:#b45309;margin:0 0 4px}
+.sub{text-align:center;color:#6b7280;font-size:13px;margin-bottom:14px}
+input{width:100%;padding:14px;border:3px solid #fcd34d;border-radius:14px;font-size:18px;box-sizing:border-box;text-align:center}
+button.go{width:100%;padding:14px;border:none;border-radius:14px;background:#f59e0b;color:#fff;font-size:18px;cursor:pointer;margin-top:12px}
+.spk{display:block;margin:6px auto;background:#3b82f6;color:#fff;border:none;border-radius:99px;padding:12px 26px;font-size:20px;cursor:pointer}
+.qpic{text-align:center;font-size:74px;margin:8px 0}
+.qword{direction:ltr;text-align:center;font-size:30px;font-weight:700;letter-spacing:1px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opt{background:#fffbeb;border:3px solid #fde68a;border-radius:18px;padding:16px 8px;font-size:44px;cursor:pointer;text-align:center}
+.opt small{display:block;font-size:17px;direction:ltr;color:#374151;margin-top:4px;font-weight:600}
+.opt.ok{background:#dcfce7;border-color:#22c55e}
+.opt.bad{background:#fee2e2;border-color:#ef4444}
+.bar{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#f59e0b;transition:width .3s}
+.qar{text-align:center;font-size:23px;font-weight:800;color:#92400e;margin-top:8px;line-height:1.5}
+.qen{direction:ltr;text-align:center;font-size:25px;color:#6d28d9;font-weight:700;margin-top:2px}
+.badge{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:99px;padding:3px 12px;font-size:12px}
+.hide{display:none}
+.score{text-align:center;font-size:22px;color:#b45309;font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+td,th{padding:7px;border-bottom:1px solid #e5e7eb;text-align:right}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🌟 مراجعة شاملة We Can 1 (2) — الصف الأول 🌟</h1>
+<div class="sub">الفصل الأول · المعلمة زينب الحنيني · الابتدائية الرابعة في الزلفي<br>Press 🔊 and listen to your teacher — no reading needed!</div>
+<div id="start">
+<input id="name" placeholder="Student name">
+<button class="go" onclick="start()">Start 🚀</button>
+</div>
+<div id="intro" class="hide" style="text-align:center">
+<div style="font-size:64px">👩‍🏫</div>
+<div id="introtext" style="font-size:21px;line-height:1.7;color:#374151;margin:10px 0;direction:ltr"></div>
+<button class="spk" onclick="speakIntro()">🔊 Listen to your teacher</button>
+<button class="go" onclick="beginQ()">Let's start ▶</button>
+</div>
+<div id="quiz" class="hide">
+<div class="bar"><div class="fill" id="fill" style="width:0%"></div></div>
+<div style="margin-top:8px"><span class="badge" id="skill"></span></div>
+<button class="spk" onclick="speakQ()">🔊 Listen</button>
+<div class="qar" id="qtext"></div>
+<div class="qen" id="qen"></div>
+<div class="qpic" id="pic"></div>
+<div class="qword" id="word"></div>
+<div class="opts" id="opts"></div>
+</div>
+<div id="end" class="hide">
+<div class="score" id="final"></div>
+<p style="text-align:center">📸 Take a photo of your result and send it to your teacher</p>
+<h3>📋 Your result for each skill</h3>
+<table id="skills"></table>
+<button class="go" onclick="location.reload()">Try again</button>
+</div>
+</div>
+<script>
+function say(t){try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices();const v=vs.find(x=>/en[-_]GB/i.test(x.lang)&&/female|zira|samantha|google/i.test(x.name))||vs.find(x=>/google uk english female/i.test(x.name))||vs.find(x=>/^en[-_]US/i.test(x.lang)&&/female|zira|samantha|aria|jenny|google/i.test(x.name))||vs.find(x=>/^en/i.test(x.lang));t.split('|').forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';if(v)u.voice=v;u.rate=0.78;u.pitch=1.05;speechSynthesis.speak(u)})}catch(e){}}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+const Q=[
+{sk:"مهارة 51: أدوات الفصل",say:"اسمع|This is a pencil|المس القلم الرصاص",pic:"",word:"",opts:[["✏️",""], ["📕",""], ["🎒",""]],ans:0,why:"Pencil",intro:"Welcome! Let's learn classroom things. Listen, and touch the right picture."},
+{sk:"مهارة 51: أدوات الفصل",say:"اسمع|Open your book|المس الكتاب",pic:"",word:"",opts:[["🚪",""], ["📖",""], ["🪑",""]],ans:1,why:"Book"},
+{sk:"مهارة 52: أفراد الأسرة والملكية",say:"اسمع|This is my mother|المس الأم",pic:"",word:"",opts:[["👩",""], ["👨",""], ["👶",""]],ans:0,why:"Mother",intro:"Now, family! Listen, and find the right family member. My bag, your bag!"},
+{sk:"مهارة 52: أفراد الأسرة والملكية",say:"اسمع السؤال|Is this your bag?|اختر الإجابة الصحيحة",pic:"🎒",word:"",opts:[["✅","Yes, it is"], ["🔢","I am six"], ["👋","Hello"]],ans:0,why:"Yes, it is"},
+{sk:"مهارة 55: قراءة الأرقام 1-19 ومطابقتها",say:"المس الرقم|Seven",pic:"",word:"",opts:[["","9"], ["","5"], ["","7"]],ans:2,why:"7",intro:"Numbers time! Read and match the numbers, from one to nineteen."},
+{sk:"مهارة 55: قراءة الأرقام 1-19 ومطابقتها",say:"المس الرقم|Twelve",pic:"",word:"",opts:[["","2"], ["","12"], ["","11"]],ans:1,why:"12"},
+{sk:"مهارة 56: قراءة كلمات بسيطة بصوت عالٍ",say:"اقرأ الكلمة والمس صورتها",pic:"",word:"sun",opts:[["☀️","sun"], ["🌙","moon"], ["⭐","star"]],ans:0,why:"sun",intro:"Let's read aloud! Listen to the word, say it with me, then touch it."},
+{sk:"مهارة 58: فهم جمل قصيرة",say:"اسمع الجملة والمس الصورة الصحيحة|The fish can swim",pic:"",word:"",opts:[["🐦",""], ["🐟",""], ["🐱",""]],ans:1,why:"cat under table",intro:"Listen to the sentence. What does it mean? Touch the right picture."},
+{sk:"مهارة 58: فهم جمل قصيرة",say:"اسمع الجملة والمس الصورة الصحيحة|I like apples",pic:"",word:"",opts:[["🍌",""], ["🍎",""], ["🍇",""]],ans:1,why:"apples"},
+{sk:"مهارة 59: نطق كلمات وعبارات قصيرة",hideEn:1,say:"ردد بصوتك بعدين المس الصورة|Thank you",pic:"",word:"",opts:[["👋",""], ["🌅",""], ["🙏",""]],ans:2,why:"Thank you",intro:"Your turn to speak! Say the words out loud, like a teacher!"},
+{sk:"مهارة 60: الاستماع لمواد مسجلة",say:"اسمع الجملة المسجلة زين والمس الصورة|The bird can fly",pic:"",word:"",opts:[["🐟",""], ["🐦",""], ["🐢",""]],ans:1,why:"bird",intro:"Listening time! Listen to the recording carefully, then answer."},
+{sk:"مهارات الكتابة: نسخ الكلمات",say:"انسخ كلمة|Cat|اختر نفس الكلمة بالضبط",pic:"🐱",word:"cat",opts:[["","cta"], ["","cat"], ["","tac"]],ans:1,why:"cat",intro:"Writing time! Copy the word. Choose the word that looks exactly the same."},
+{sk:"مهارات الكتابة: إكمال الحرف الناقص",say:"وش الحرف الناقص؟ اسمع الكلمة|Egg",pic:"🥚",word:"_ gg",opts:[["","E"], ["","A"], ["","I"]],ans:0,why:"E",intro:"Complete the word! Which letter is missing? Listen and choose."},
+{sk:"مهارات الكتابة: إكمال الحرف الناقص",say:"وش الحرف الناقص؟ اسمع الكلمة|Fish",pic:"🐟",word:"F _ sh",opts:[["","a"], ["","i"], ["","o"]],ans:1,why:"i"}
+];
+let i=0,score=0,name="",res={};
+function start(){name=document.getElementById('name').value.trim();if(!name){alert('Write the student name');return}document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show()}
+function speakQ(){say(Q[i].say)}
+let seenSk={};let curIntro='';
+function speakIntro(){say(curIntro)}
+function beginQ(){document.getElementById('intro').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show()}
+function show(){const qq=Q[i];if(qq.intro&&!seenSk[qq.sk]){seenSk[qq.sk]=1;curIntro=qq.intro;document.getElementById('quiz').classList.add('hide');document.getElementById('intro').classList.remove('hide');document.getElementById('introtext').textContent=qq.intro;setTimeout(()=>say(curIntro),350);return}const q=Q[i];document.getElementById('fill').style.width=(i/Q.length*100)+'%';document.getElementById('skill').textContent=q.sk+' · سؤال '+(i+1)+' من '+Q.length;const sg=q.say.split('|');document.getElementById('qtext').textContent=q.hideEn?'':sg.filter(x=>/[A-Za-z]/.test(x)).join(' ');document.getElementById('qen').textContent='';document.getElementById('qen').textContent=q.hideEn?'':sg.filter(x=>/[A-Za-z]/.test(x)).join(' ');document.getElementById('pic').textContent=q.pic;document.getElementById('word').textContent=q.word;const o=document.getElementById('opts');o.innerHTML='';q.opts.forEach((t,idx)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=(t[0]?t[0]:'')+(t[1]?'<small>'+t[1]+'</small>':'');b.onclick=()=>{if(t[1])say(t[1]);pick(b,idx)};o.appendChild(b)});setTimeout(()=>say(q.say),350)}
+function pick(b,idx){const q=Q[i];document.querySelectorAll('.opt').forEach(x=>x.disabled=true);const ok=idx===q.ans;if(ok){b.classList.add('ok');score++}else{b.classList.add('bad');document.querySelectorAll('.opt')[q.ans].classList.add('ok')}if(!res[q.sk])res[q.sk]={c:0,t:0};res[q.sk].t++;if(ok)res[q.sk].c++;setTimeout(()=>{i++;if(i<Q.length)show();else finish()},1100)}
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('end').classList.remove('hide');document.getElementById('final').textContent='Well done, '+name+'! Your score: '+score+' / '+Q.length;say('Well done!');document.getElementById('skills').innerHTML='<tr><th>Skill</th><th>Result</th></tr>'+Object.keys(res).map(k=>{const r=res[k];const p=r.c/r.t;return '<tr><td>'+k+'</td><td>'+r.c+'/'+r.t+'</td><td>'+lv+'</td></tr>'}).join('')}
+</script>
+</body>
+</html>
